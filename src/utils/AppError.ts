@@ -1,14 +1,22 @@
+/** One problem with the request, e.g. an invalid field. */
+export interface ErrorDetail {
+  path: string;
+  message: string;
+  /** where the field came from: body, params or query */
+  location?: 'body' | 'params' | 'query';
+}
+
 export class AppError extends Error {
   constructor(
     public readonly statusCode: number,
     message: string,
-    public readonly details?: unknown,
+    public readonly details?: ErrorDetail[],
   ) {
     super(message);
     this.name = 'AppError';
   }
 
-  static badRequest(message = 'Bad request', details?: unknown) {
+  static badRequest(message = 'Bad request', details?: ErrorDetail[]) {
     return new AppError(400, message, details);
   }
   static unauthorized(message = 'Authentication required') {
