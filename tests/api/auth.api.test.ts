@@ -83,23 +83,23 @@ describe('Auth API', () => {
     });
   });
 
-  describe('GET /auth/me', () => {
+  describe('GET /auth/current-user', () => {
     it('returns the current user', async () => {
       const { user, auth } = await createUserWithToken();
-      const res = await api().get('/auth/me').set(auth);
+      const res = await api().get('/auth/current-user').set(auth);
       expect(res.status).toBe(200);
       expect(res.body.user.id).toBe(user.id);
     });
 
     it('returns 401 without a token', async () => {
-      const res = await api().get('/auth/me');
+      const res = await api().get('/auth/current-user');
       expect(res.status).toBe(401);
     });
 
     it('returns 401 when the user no longer exists', async () => {
       const { user, auth } = await createUserWithToken();
       await user.deleteOne();
-      const res = await api().get('/auth/me').set(auth);
+      const res = await api().get('/auth/current-user').set(auth);
       expect(res.status).toBe(401);
     });
   });
