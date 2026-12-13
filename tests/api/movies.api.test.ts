@@ -69,17 +69,17 @@ describe('Movies API', () => {
     });
 
     it('lets an admin update any movie', async () => {
-      const owner = await createUserWithToken();
+      const creator = await createUserWithToken();
       const admin = await createUserWithToken({ isAdmin: true });
-      const movie = await createMovie(owner.user.id);
+      const movie = await createMovie(creator.user.id);
       const res = await api().patch(`/movies/${movie.id}`).set(admin.auth).send({ title: 'X' });
       expect(res.status).toBe(200);
     });
 
     it('returns 403 for another user', async () => {
-      const owner = await createUserWithToken();
+      const creator = await createUserWithToken();
       const other = await createUserWithToken();
-      const movie = await createMovie(owner.user.id);
+      const movie = await createMovie(creator.user.id);
       const res = await api().patch(`/movies/${movie.id}`).set(other.auth).send({ title: 'X' });
       expect(res.status).toBe(403);
     });
@@ -116,16 +116,16 @@ describe('Movies API', () => {
     });
 
     it('lets an admin delete any movie', async () => {
-      const owner = await createUserWithToken();
+      const creator = await createUserWithToken();
       const admin = await createUserWithToken({ isAdmin: true });
-      const movie = await createMovie(owner.user.id);
+      const movie = await createMovie(creator.user.id);
       expect((await api().delete(`/movies/${movie.id}`).set(admin.auth)).status).toBe(204);
     });
 
     it('returns 403 for another user and 401 without a token', async () => {
-      const owner = await createUserWithToken();
+      const creator = await createUserWithToken();
       const other = await createUserWithToken();
-      const movie = await createMovie(owner.user.id);
+      const movie = await createMovie(creator.user.id);
       expect((await api().delete(`/movies/${movie.id}`).set(other.auth)).status).toBe(403);
       expect((await api().delete(`/movies/${movie.id}`)).status).toBe(401);
     });
@@ -133,9 +133,9 @@ describe('Movies API', () => {
 
   describe('GET /movies (list, search, filter)', () => {
     beforeEach(async () => {
-      const ownerId = new Types.ObjectId();
+      const creatorId = new Types.ObjectId();
       await Movie.create([
-        { ...movieInput(), createdBy: ownerId },
+        { ...movieInput(), createdBy: creatorId },
         {
           ...movieInput({
             title: 'The Dark Knight',
@@ -143,7 +143,7 @@ describe('Movies API', () => {
             genres: ['Action', 'Crime'],
             actors: ['Christian Bale', 'Heath Ledger'],
           }),
-          createdBy: ownerId,
+          createdBy: creatorId,
         },
         {
           ...movieInput({
@@ -153,7 +153,7 @@ describe('Movies API', () => {
             director: 'Quentin Tarantino',
             actors: ['John Travolta', 'Uma Thurman'],
           }),
-          createdBy: ownerId,
+          createdBy: creatorId,
         },
       ]);
     });

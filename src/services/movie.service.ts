@@ -2,7 +2,7 @@ import { QueryFilter } from 'mongoose';
 import { IMovie, Movie, MovieDocument } from '../models/Movie';
 import { AppError } from '../utils/AppError';
 import { escapeRegex } from '../utils/escapeRegex';
-import { Actor, assertOwnerOrAdmin } from '../utils/permissions';
+import { CurrentUser, assertCreatorOrAdmin } from '../utils/permissions';
 import { CreateMovieInput, MovieQuery, UpdateMovieInput } from '../validators/movie';
 
 const contains = (s: string) => new RegExp(escapeRegex(s), 'i');
@@ -33,25 +33,26 @@ export async function getMovieById(id: string): Promise<MovieDocument> {
   return movie;
 }
 
-async function findOwnedMovie(actor: Actor, id: string): Promise<MovieDocument> {
+/** Finds the movie and checks that the current user created it or is an admin. */
+async function findMovieAndCheckPermission(currentUser: CurrentUser, id: string): Promise<MovieDocument> {
   const movie = await Movie.findById(id);
   if (!movie) throw AppError.notFound('Movie not found');
-  assertOwnerOrAdmin(actor, movie.createdBy);
+  assertCreatorOrAdmin(currentUser, movie.createdBy);
   return movie;
 }
 
-export async function createMovie(actor: Actor, input: CreateMovieInput) {
-  return Movie.create({ ...input, createdBy: actor.id });
+export async function createMovie(currentUser: CurrentUser, input: CreateMovieInput) {
+  return Movie.create({ ...input, createdBy: currentUser.id });
 }
 
-export async function updateMovie(actor: Actor, id: string, input: UpdateMovieInput) {
-  const movie = await findOwnedMovie(actor, id);
+export async function updateMovie(currentUser: CurrentUser, id: string, input: UpdateMovieInput) {
+  const movie = await findMovieAndCheckPermission(currentUser, id);
   movie.set(input);
   return movie.save();
 }
 
-export async function deleteMovie(actor: Actor, id: string): Promise<void> {
-  const movie = await findOwnedMovie(actor, id);
+export async function deleteMovie(currentUser: CurrentUser, id: string): Promise<void> {
+  const movie = await findMovieAndCheckPermission(currentUser, id);
   // reviews of the movie are removed together with it once the Review model exists (#9-#10)
   await movie.deleteOne();
 }
