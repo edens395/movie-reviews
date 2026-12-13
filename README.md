@@ -3,7 +3,7 @@
 A REST API for a movie database with user reviews and ratings.
 Built for **Assignment 1 — Movie Reviews system** (pair assignment).
 
-> Status: project setup. See [TASKS.md](TASKS.md) and the GitHub Issues for the work plan.
+> Status: project infrastructure is in place (Express + TypeScript, MongoDB, error handling, validation, tests). See [TASKS.md](TASKS.md) and the GitHub Issues for the work plan.
 
 ## Features (from the assignment)
 
@@ -62,7 +62,33 @@ The assignment intentionally leaves details open. Proposed decisions, to confirm
 
 ## Getting started
 
-_Coming soon_ (install, `.env`, run, test, Swagger at `/api-docs`).
+Requirements: Node.js 20+ and a MongoDB server (local or Atlas) for running the app.
+Tests use an in-memory MongoDB (`mongodb-memory-server`), so they don't need a running DB.
+
+```bash
+npm install
+cp .env.example .env   # then edit MONGO_URI / JWT_SECRET
+npm run dev            # start with auto-reload
+```
+
+Health check: `GET http://localhost:3000/api/health`
+
+| Script | What it does |
+|--------|--------------|
+| `npm run dev` | Run the server with auto-reload |
+| `npm run build` / `npm start` | Compile to `dist/` and run it |
+| `npm test` | Run all tests |
+| `npm run test:unit` / `test:integration` / `test:api` | Run one kind of test |
+| `npm run test:coverage` | Tests with coverage report |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript checks |
+
+### Error format
+
+Every error response has the same shape:
+
+```json
+{ "error": { "status": 400, "message": "Validation failed", "details": [ ... ] } }
+```
 
 ## Submission checklist
 

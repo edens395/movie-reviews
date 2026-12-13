@@ -1,0 +1,9 @@
+/** @type {import('jest').Config} */
+module.exports = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+  roots: ['<rootDir>/tests'],
+  setupFiles: ['<rootDir>/tests/helpers/setEnv.ts'],
+  collectCoverageFrom: ['src/**/*.ts', '!src/server.ts'],
+  testTimeout: 30000,
+};
