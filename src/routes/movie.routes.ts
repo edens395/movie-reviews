@@ -8,17 +8,17 @@ import { createMovieBody, movieQuery, updateMovieBody } from '../validators/movi
 const router = Router();
 
 // public
-router.get('/', validate({ query: movieQuery }), movies.list);
-router.get('/:id', validate({ params: idParams }), movies.getOne);
+router.get('/', validate({ query: movieQuery }), movies.searchMovies);
+router.get('/:id', validate({ params: idParams }), movies.getMovieById);
 
 // logged in; update/delete only by the creator or an admin
-router.post('/', authenticate, validate({ body: createMovieBody }), movies.create);
+router.post('/', authenticate, validate({ body: createMovieBody }), movies.createMovie);
 router.patch(
   '/:id',
   authenticate,
   validate({ params: idParams, body: updateMovieBody }),
-  movies.update,
+  movies.updateMovie,
 );
-router.delete('/:id', authenticate, validate({ params: idParams }), movies.remove);
+router.delete('/:id', authenticate, validate({ params: idParams }), movies.deleteMovie);
 
 export default router;

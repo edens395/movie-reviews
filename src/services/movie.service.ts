@@ -23,11 +23,11 @@ export function buildMovieFilter(q: Partial<MovieQuery>): QueryFilter<IMovie> {
   return filter;
 }
 
-export async function listMovies(q: MovieQuery): Promise<MovieDocument[]> {
+export async function searchMovies(q: MovieQuery): Promise<MovieDocument[]> {
   return Movie.find(buildMovieFilter(q)).sort({ title: 1 });
 }
 
-export async function getMovie(id: string): Promise<MovieDocument> {
+export async function getMovieById(id: string): Promise<MovieDocument> {
   const movie = await Movie.findById(id);
   if (!movie) throw AppError.notFound('Movie not found');
   return movie;

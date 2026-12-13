@@ -70,7 +70,7 @@ describe('Movies API', () => {
 
     it('lets an admin update any movie', async () => {
       const owner = await createUserWithToken();
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       const movie = await createMovie(owner.user.id);
       const res = await api().patch(`/movies/${movie.id}`).set(admin.auth).send({ title: 'X' });
       expect(res.status).toBe(200);
@@ -117,7 +117,7 @@ describe('Movies API', () => {
 
     it('lets an admin delete any movie', async () => {
       const owner = await createUserWithToken();
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       const movie = await createMovie(owner.user.id);
       expect((await api().delete(`/movies/${movie.id}`).set(admin.auth)).status).toBe(204);
     });
