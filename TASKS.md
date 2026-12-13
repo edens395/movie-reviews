@@ -6,7 +6,6 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 - [x] Initialize npm project with TypeScript (tsconfig, strict mode)
 - [x] Add Express, dotenv, nodemon/ts-node-dev scripts (dev, build, start)
-- [x] ESLint + Prettier configuration
 - [x] .env.example with PORT, MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN
 - [x] Folder structure: routes / controllers / services / models / middlewares / validators / utils / tests
 - [x] Split app.ts (Express app) from server.ts (listen) so tests can import the app
