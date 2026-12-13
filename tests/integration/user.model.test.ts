@@ -19,9 +19,9 @@ describe('User model', () => {
     expect(await withPassword?.comparePassword('wrong')).toBe(false);
   });
 
-  it('defaults role to "user" and lowercases email', async () => {
+  it('defaults isAdmin to false and lowercases email', async () => {
     const user = await User.create(data);
-    expect(user.role).toBe('user');
+    expect(user.isAdmin).toBe(false);
     expect(user.email).toBe('eden@example.com');
   });
 
@@ -43,9 +43,5 @@ describe('User model', () => {
 
   it('requires username, email and password', async () => {
     await expect(User.create({})).rejects.toThrow(/username|email|password/);
-  });
-
-  it('rejects an unknown role', async () => {
-    await expect(User.create({ ...data, role: 'superuser' as never })).rejects.toThrow();
   });
 });

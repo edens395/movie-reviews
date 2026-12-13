@@ -1,14 +1,11 @@
 import { Schema, model, HydratedDocument, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 
-export const ROLES = ['user', 'admin'] as const;
-export type Role = (typeof ROLES)[number];
-
 export interface IUser {
   username: string;
   email: string;
   password: string;
-  role: Role;
+  isAdmin: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -17,6 +14,7 @@ interface IUserMethods {
   comparePassword(candidate: string): Promise<boolean>;
 }
 
+/** A User loaded from the DB: its fields plus Mongoose methods (save, ...) and comparePassword. */
 export type UserDocument = HydratedDocument<IUser, IUserMethods>;
 type UserModel = Model<IUser, object, IUserMethods>;
 
@@ -40,7 +38,7 @@ const userSchema = new Schema<IUser, UserModel, IUserMethods>(
       lowercase: true,
     },
     password: { type: String, required: [true, 'Password is required'], select: false },
-    role: { type: String, enum: ROLES, default: 'user' },
+    isAdmin: { type: Boolean, default: false },
   },
   {
     timestamps: true,

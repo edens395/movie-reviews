@@ -15,7 +15,7 @@ export interface AuthResult {
 
 const issue = (user: UserDocument): AuthResult => ({
   user,
-  token: signToken({ id: user.id, role: user.role }),
+  token: signToken({ id: user.id, isAdmin: user.isAdmin }),
 });
 
 export async function signup(input: SignupInput): Promise<AuthResult> {
@@ -23,8 +23,8 @@ export async function signup(input: SignupInput): Promise<AuthResult> {
     $or: [{ email: input.email.toLowerCase() }, { username: input.username }],
   });
   if (exists) throw AppError.conflict('A user with this email or username already exists');
-  // role is never taken from the client: new users are always regular users
-  const user = await User.create({ ...input, role: 'user' });
+  // isAdmin is never taken from the client: new users are always regular users
+  const user = await User.create({ ...input, isAdmin: false });
   return issue(user);
 }
 

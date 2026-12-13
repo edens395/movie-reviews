@@ -1,18 +1,18 @@
 import { Router } from 'express';
 import * as users from '../controllers/user.controller';
-import { authenticate, authorize } from '../middlewares/auth';
+import { authenticate, requireAdmin } from '../middlewares/auth';
 import { validate } from '../middlewares/validate';
 import { idParams } from '../validators/common';
-import { roleBody } from '../validators/user';
+import { setAdminBody } from '../validators/user';
 
 const router = Router();
 
 // user management is admin-only
-router.use(authenticate, authorize('admin'));
+router.use(authenticate, requireAdmin);
 
-router.get('/', users.list);
-router.get('/:id', validate({ params: idParams }), users.getOne);
-router.patch('/:id/role', validate({ params: idParams, body: roleBody }), users.updateRole);
-router.delete('/:id', validate({ params: idParams }), users.remove);
+router.get('/', users.getAllUsers);
+router.get('/:id', validate({ params: idParams }), users.getUserById);
+router.patch('/:id/admin', validate({ params: idParams, body: setAdminBody }), users.setUserAdmin);
+router.delete('/:id', validate({ params: idParams }), users.deleteUser);
 
 export default router;

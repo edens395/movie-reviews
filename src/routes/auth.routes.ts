@@ -8,6 +8,6 @@ const router = Router();
 
 router.post('/signup', validate({ body: signupBody }), auth.signup);
 router.post('/login', validate({ body: loginBody }), auth.login);
-router.get('/me', authenticate, auth.me);
+router.get('/me', authenticate, auth.getCurrentUser);
 
 export default router;

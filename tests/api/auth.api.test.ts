@@ -9,24 +9,24 @@ describe('Auth API', () => {
   const newUser = { username: 'eden', email: 'eden@example.com', password: 'Password123' };
 
   describe('POST /auth/signup', () => {
-    it('creates a user with role "user" and returns a token', async () => {
+    it('creates a regular (non-admin) user and returns a token', async () => {
       const res = await api().post('/auth/signup').send(newUser);
       expect(res.status).toBe(201);
       expect(res.body.token).toEqual(expect.any(String));
       expect(res.body.user).toMatchObject({
         username: 'eden',
         email: 'eden@example.com',
-        role: 'user',
+        isAdmin: false,
       });
       expect(res.body.user).not.toHaveProperty('password');
     });
 
-    it('ignores a role sent by the client', async () => {
+    it('ignores isAdmin sent by the client', async () => {
       const res = await api()
         .post('/auth/signup')
-        .send({ ...newUser, role: 'admin' });
+        .send({ ...newUser, isAdmin: true });
       expect(res.status).toBe(201);
-      expect(res.body.user.role).toBe('user');
+      expect(res.body.user.isAdmin).toBe(false);
     });
 
     it('returns 400 for invalid input', async () => {

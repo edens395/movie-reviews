@@ -3,7 +3,7 @@ import { signToken, verifyToken } from '../../src/services/token.service';
 import { AppError } from '../../src/utils/AppError';
 
 describe('token service', () => {
-  const payload = { id: '507f1f77bcf86cd799439011', role: 'user' as const };
+  const payload = { id: '507f1f77bcf86cd799439011', isAdmin: false };
 
   it('signs a token that verifies back to the same payload', () => {
     const token = signToken(payload);
