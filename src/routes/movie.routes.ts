@@ -4,6 +4,7 @@ import { authenticate } from '../middlewares/auth';
 import { validate } from '../middlewares/validate';
 import { idParams } from '../validators/common';
 import { createMovieBody, movieQuery, updateMovieBody } from '../validators/movie';
+import { movieReviewRoutes } from './review.routes';
 
 const router = Router();
 
@@ -20,5 +21,7 @@ router.patch(
   movies.updateMovie,
 );
 router.delete('/:id', authenticate, validate({ params: idParams }), movies.deleteMovie);
+
+router.use('/:movieId/reviews', movieReviewRoutes);
 
 export default router;
