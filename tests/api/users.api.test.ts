@@ -10,7 +10,7 @@ describe('Users API (admin)', () => {
 
   describe('GET /users', () => {
     it('lets an admin list users without passwords', async () => {
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       await createUserWithToken();
       const res = await api().get('/users').set(admin.auth);
       expect(res.status).toBe(200);
@@ -30,7 +30,7 @@ describe('Users API (admin)', () => {
 
   describe('GET /users/:id', () => {
     it('returns a user to an admin', async () => {
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       const { user } = await createUserWithToken();
       const res = await api().get(`/users/${user.id}`).set(admin.auth);
       expect(res.status).toBe(200);
@@ -38,7 +38,7 @@ describe('Users API (admin)', () => {
     });
 
     it('returns 404 for an unknown id and 400 for an invalid id', async () => {
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       const missing = await api().get(`/users/${new Types.ObjectId()}`).set(admin.auth);
       expect(missing.status).toBe(404);
       const invalid = await api().get('/users/abc').set(admin.auth);
@@ -46,47 +46,47 @@ describe('Users API (admin)', () => {
     });
   });
 
-  describe('PATCH /users/:id/role', () => {
-    it('lets an admin promote a user', async () => {
-      const admin = await createUserWithToken('admin');
+  describe('PATCH /users/:id/admin', () => {
+    it('lets an admin make a user admin', async () => {
+      const admin = await createUserWithToken({ isAdmin: true });
       const { user } = await createUserWithToken();
       const res = await api()
-        .patch(`/users/${user.id}/role`)
+        .patch(`/users/${user.id}/admin`)
         .set(admin.auth)
-        .send({ role: 'admin' });
+        .send({ isAdmin: true });
       expect(res.status).toBe(200);
-      expect(res.body.user.role).toBe('admin');
+      expect(res.body.user.isAdmin).toBe(true);
     });
 
-    it('rejects an invalid role', async () => {
-      const admin = await createUserWithToken('admin');
+    it('rejects a non-boolean isAdmin', async () => {
+      const admin = await createUserWithToken({ isAdmin: true });
       const { user } = await createUserWithToken();
       const res = await api()
-        .patch(`/users/${user.id}/role`)
+        .patch(`/users/${user.id}/admin`)
         .set(admin.auth)
-        .send({ role: 'god' });
+        .send({ isAdmin: 'yes' });
       expect(res.status).toBe(400);
     });
 
-    it('does not let an admin change their own role', async () => {
-      const admin = await createUserWithToken('admin');
+    it('does not let an admin change their own admin status', async () => {
+      const admin = await createUserWithToken({ isAdmin: true });
       const res = await api()
-        .patch(`/users/${admin.user.id}/role`)
+        .patch(`/users/${admin.user.id}/admin`)
         .set(admin.auth)
-        .send({ role: 'user' });
+        .send({ isAdmin: false });
       expect(res.status).toBe(400);
     });
 
     it('returns 403 for a regular user', async () => {
       const { user, auth } = await createUserWithToken();
-      const res = await api().patch(`/users/${user.id}/role`).set(auth).send({ role: 'admin' });
+      const res = await api().patch(`/users/${user.id}/admin`).set(auth).send({ isAdmin: true });
       expect(res.status).toBe(403);
     });
   });
 
   describe('DELETE /users/:id', () => {
     it('lets an admin delete a user', async () => {
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       const { user } = await createUserWithToken();
       const res = await api().delete(`/users/${user.id}`).set(admin.auth);
       expect(res.status).toBe(204);
@@ -94,7 +94,7 @@ describe('Users API (admin)', () => {
     });
 
     it('does not let an admin delete themselves', async () => {
-      const admin = await createUserWithToken('admin');
+      const admin = await createUserWithToken({ isAdmin: true });
       const res = await api().delete(`/users/${admin.user.id}`).set(admin.auth);
       expect(res.status).toBe(400);
     });

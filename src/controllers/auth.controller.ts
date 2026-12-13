@@ -13,7 +13,8 @@ export const login: RequestHandler = async (req, res) => {
   res.json(result);
 };
 
-export const me: RequestHandler = async (req, res) => {
+/** Returns the logged-in user. */
+export const getCurrentUser: RequestHandler = async (req, res) => {
   try {
     const user = await getUserById(req.user!.id);
     res.json({ user });

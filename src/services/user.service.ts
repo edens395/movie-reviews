@@ -1,4 +1,4 @@
-import { User, UserDocument, Role } from '../models/User';
+import { User, UserDocument } from '../models/User';
 import { AppError } from '../utils/AppError';
 
 export async function getUserById(id: string): Promise<UserDocument> {
@@ -7,14 +7,14 @@ export async function getUserById(id: string): Promise<UserDocument> {
   return user;
 }
 
-export async function listUsers(): Promise<UserDocument[]> {
+export async function getAllUsers(): Promise<UserDocument[]> {
   return User.find().sort({ createdAt: 1 });
 }
 
-export async function updateUserRole(actorId: string, id: string, role: Role) {
-  if (actorId === id) throw AppError.badRequest('You cannot change your own role');
+export async function setUserAdmin(actorId: string, id: string, isAdmin: boolean) {
+  if (actorId === id) throw AppError.badRequest('You cannot change your own admin status');
   const user = await getUserById(id);
-  user.role = role;
+  user.isAdmin = isAdmin;
   await user.save();
   return user;
 }
