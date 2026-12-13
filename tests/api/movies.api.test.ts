@@ -9,7 +9,7 @@ describe('Movies API', () => {
   afterEach(clearTestDB);
   afterAll(stopTestDB);
 
-  describe('POST /api/movies', () => {
+  describe('POST /movies', () => {
     it('creates a movie and stores the creator', async () => {
       const { user, auth } = await createUserWithToken();
       const res = await api().post('/movies').set(auth).send(movieInput());
@@ -34,7 +34,7 @@ describe('Movies API', () => {
     });
   });
 
-  describe('GET /api/movies/:id', () => {
+  describe('GET /movies/:id', () => {
     it('is public and returns details incl. review count and rating', async () => {
       const { user } = await createUserWithToken();
       const movie = await createMovie(user.id);
@@ -55,7 +55,7 @@ describe('Movies API', () => {
     });
   });
 
-  describe('PATCH /api/movies/:id', () => {
+  describe('PATCH /movies/:id', () => {
     it('lets the creator update the movie', async () => {
       const { user, auth } = await createUserWithToken();
       const movie = await createMovie(user.id);
@@ -107,7 +107,7 @@ describe('Movies API', () => {
     });
   });
 
-  describe('DELETE /api/movies/:id', () => {
+  describe('DELETE /movies/:id', () => {
     it('lets the creator delete the movie', async () => {
       const { user, auth } = await createUserWithToken();
       const movie = await createMovie(user.id);
@@ -131,7 +131,7 @@ describe('Movies API', () => {
     });
   });
 
-  describe('GET /api/movies (list, search, filter)', () => {
+  describe('GET /movies (list, search, filter)', () => {
     beforeEach(async () => {
       const ownerId = new Types.ObjectId();
       await Movie.create([
