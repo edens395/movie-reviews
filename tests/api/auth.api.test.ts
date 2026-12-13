@@ -10,7 +10,7 @@ describe('Auth API', () => {
 
   describe('POST /api/auth/register', () => {
     it('creates a user with role "user" and returns a token', async () => {
-      const res = await api().post('/api/auth/register').send(newUser);
+      const res = await api().post('/auth/register').send(newUser);
       expect(res.status).toBe(201);
       expect(res.body.token).toEqual(expect.any(String));
       expect(res.body.user).toMatchObject({
@@ -23,7 +23,7 @@ describe('Auth API', () => {
 
     it('ignores a role sent by the client', async () => {
       const res = await api()
-        .post('/api/auth/register')
+        .post('/auth/register')
         .send({ ...newUser, role: 'admin' });
       expect(res.status).toBe(201);
       expect(res.body.user.role).toBe('user');
@@ -31,7 +31,7 @@ describe('Auth API', () => {
 
     it('returns 400 for invalid input', async () => {
       const res = await api()
-        .post('/api/auth/register')
+        .post('/auth/register')
         .send({ username: 'a', email: 'not-an-email', password: '123' });
       expect(res.status).toBe(400);
       const paths = res.body.error.details.map((d: { path: string }) => d.path).sort();
@@ -39,9 +39,9 @@ describe('Auth API', () => {
     });
 
     it('returns 409 when the email is already registered', async () => {
-      await api().post('/api/auth/register').send(newUser);
+      await api().post('/auth/register').send(newUser);
       const res = await api()
-        .post('/api/auth/register')
+        .post('/auth/register')
         .send({ ...newUser, username: 'other' });
       expect(res.status).toBe(409);
     });
@@ -49,12 +49,12 @@ describe('Auth API', () => {
 
   describe('POST /api/auth/login', () => {
     beforeEach(async () => {
-      await api().post('/api/auth/register').send(newUser);
+      await api().post('/auth/register').send(newUser);
     });
 
     it('returns a token for correct credentials', async () => {
       const res = await api()
-        .post('/api/auth/login')
+        .post('/auth/login')
         .send({ email: newUser.email, password: newUser.password });
       expect(res.status).toBe(200);
       expect(res.body.token).toEqual(expect.any(String));
@@ -63,21 +63,21 @@ describe('Auth API', () => {
 
     it('is case-insensitive for email', async () => {
       const res = await api()
-        .post('/api/auth/login')
+        .post('/auth/login')
         .send({ email: 'EDEN@example.com', password: newUser.password });
       expect(res.status).toBe(200);
     });
 
     it('returns 401 for a wrong password', async () => {
       const res = await api()
-        .post('/api/auth/login')
+        .post('/auth/login')
         .send({ email: newUser.email, password: 'nope1234' });
       expect(res.status).toBe(401);
     });
 
     it('returns 401 for an unknown email', async () => {
       const res = await api()
-        .post('/api/auth/login')
+        .post('/auth/login')
         .send({ email: 'nobody@example.com', password: newUser.password });
       expect(res.status).toBe(401);
     });
@@ -86,20 +86,20 @@ describe('Auth API', () => {
   describe('GET /api/auth/me', () => {
     it('returns the current user', async () => {
       const { user, auth } = await createUserWithToken();
-      const res = await api().get('/api/auth/me').set(auth);
+      const res = await api().get('/auth/me').set(auth);
       expect(res.status).toBe(200);
       expect(res.body.user.id).toBe(user.id);
     });
 
     it('returns 401 without a token', async () => {
-      const res = await api().get('/api/auth/me');
+      const res = await api().get('/auth/me');
       expect(res.status).toBe(401);
     });
 
     it('returns 401 when the user no longer exists', async () => {
       const { user, auth } = await createUserWithToken();
       await user.deleteOne();
-      const res = await api().get('/api/auth/me').set(auth);
+      const res = await api().get('/auth/me').set(auth);
       expect(res.status).toBe(401);
     });
   });

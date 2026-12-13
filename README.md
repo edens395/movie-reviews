@@ -91,13 +91,13 @@ Authorization: Bearer <token>
 
 | Method | Path | Access |
 |--------|------|--------|
-| POST | `/api/auth/register` | Public. New users always get role `user` |
-| POST | `/api/auth/login` | Public |
-| GET | `/api/auth/me` | Logged in |
-| GET | `/api/users` | Admin |
-| GET | `/api/users/:id` | Admin |
-| PATCH | `/api/users/:id/role` | Admin (not on themselves) |
-| DELETE | `/api/users/:id` | Admin (not on themselves) |
+| POST | `/auth/register` | Public. New users always get role `user` |
+| POST | `/auth/login` | Public |
+| GET | `/auth/me` | Logged in |
+| GET | `/users` | Admin |
+| GET | `/users/:id` | Admin |
+| PATCH | `/users/:id/role` | Admin (not on themselves) |
+| DELETE | `/users/:id` | Admin (not on themselves) |
 
 ### Error format
 
