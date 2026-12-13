@@ -1,5 +1,6 @@
 import { QueryFilter } from 'mongoose';
 import { IMovie, Movie, MovieDocument } from '../models/Movie';
+import { Review } from '../models/Review';
 import { AppError } from '../utils/AppError';
 import { escapeRegex } from '../utils/escapeRegex';
 import { CurrentUser, assertCreatorOrAdmin } from '../utils/permissions';
@@ -53,6 +54,6 @@ export async function updateMovie(currentUser: CurrentUser, id: string, input: U
 
 export async function deleteMovie(currentUser: CurrentUser, id: string): Promise<void> {
   const movie = await findMovieAndCheckPermission(currentUser, id);
-  // reviews of the movie are removed together with it once the Review model exists (#9-#10)
+  await Review.deleteMany({ movie: movie._id });
   await movie.deleteOne();
 }
