@@ -8,9 +8,9 @@ describe('Auth API', () => {
 
   const newUser = { username: 'eden', email: 'eden@example.com', password: 'Password123' };
 
-  describe('POST /auth/register', () => {
+  describe('POST /auth/signup', () => {
     it('creates a user with role "user" and returns a token', async () => {
-      const res = await api().post('/auth/register').send(newUser);
+      const res = await api().post('/auth/signup').send(newUser);
       expect(res.status).toBe(201);
       expect(res.body.token).toEqual(expect.any(String));
       expect(res.body.user).toMatchObject({
@@ -23,7 +23,7 @@ describe('Auth API', () => {
 
     it('ignores a role sent by the client', async () => {
       const res = await api()
-        .post('/auth/register')
+        .post('/auth/signup')
         .send({ ...newUser, role: 'admin' });
       expect(res.status).toBe(201);
       expect(res.body.user.role).toBe('user');
@@ -31,17 +31,17 @@ describe('Auth API', () => {
 
     it('returns 400 for invalid input', async () => {
       const res = await api()
-        .post('/auth/register')
+        .post('/auth/signup')
         .send({ username: 'a', email: 'not-an-email', password: '123' });
       expect(res.status).toBe(400);
       const paths = res.body.error.details.map((d: { path: string }) => d.path).sort();
       expect(paths).toEqual(['email', 'password', 'username']);
     });
 
-    it('returns 409 when the email is already registered', async () => {
-      await api().post('/auth/register').send(newUser);
+    it('returns 409 when the email is already signed up', async () => {
+      await api().post('/auth/signup').send(newUser);
       const res = await api()
-        .post('/auth/register')
+        .post('/auth/signup')
         .send({ ...newUser, username: 'other' });
       expect(res.status).toBe(409);
     });
@@ -49,7 +49,7 @@ describe('Auth API', () => {
 
   describe('POST /auth/login', () => {
     beforeEach(async () => {
-      await api().post('/auth/register').send(newUser);
+      await api().post('/auth/signup').send(newUser);
     });
 
     it('returns a token for correct credentials', async () => {

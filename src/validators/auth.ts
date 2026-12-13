@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const registerBody = z.object({
+export const signupBody = z.object({
   username: z
     .string()
     .trim()

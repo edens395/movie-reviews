@@ -2,7 +2,7 @@ import { User, UserDocument } from '../models/User';
 import { AppError } from '../utils/AppError';
 import { signToken } from './token.service';
 
-export interface RegisterInput {
+export interface SignupInput {
   username: string;
   email: string;
   password: string;
@@ -18,7 +18,7 @@ const issue = (user: UserDocument): AuthResult => ({
   token: signToken({ id: user.id, role: user.role }),
 });
 
-export async function register(input: RegisterInput): Promise<AuthResult> {
+export async function signup(input: SignupInput): Promise<AuthResult> {
   const exists = await User.exists({
     $or: [{ email: input.email.toLowerCase() }, { username: input.username }],
   });

@@ -3,8 +3,8 @@ import * as authService from '../services/auth.service';
 import { getUserById } from '../services/user.service';
 import { AppError } from '../utils/AppError';
 
-export const register: RequestHandler = async (req, res) => {
-  const result = await authService.register(req.body);
+export const signup: RequestHandler = async (req, res) => {
+  const result = await authService.signup(req.body);
   res.status(201).json(result);
 };
 
