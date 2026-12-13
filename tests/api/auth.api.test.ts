@@ -13,12 +13,18 @@ describe('Auth API', () => {
       const res = await api().post('/api/auth/register').send(newUser);
       expect(res.status).toBe(201);
       expect(res.body.token).toEqual(expect.any(String));
-      expect(res.body.user).toMatchObject({ username: 'eden', email: 'eden@example.com', role: 'user' });
+      expect(res.body.user).toMatchObject({
+        username: 'eden',
+        email: 'eden@example.com',
+        role: 'user',
+      });
       expect(res.body.user).not.toHaveProperty('password');
     });
 
     it('ignores a role sent by the client', async () => {
-      const res = await api().post('/api/auth/register').send({ ...newUser, role: 'admin' });
+      const res = await api()
+        .post('/api/auth/register')
+        .send({ ...newUser, role: 'admin' });
       expect(res.status).toBe(201);
       expect(res.body.user.role).toBe('user');
     });
@@ -63,7 +69,9 @@ describe('Auth API', () => {
     });
 
     it('returns 401 for a wrong password', async () => {
-      const res = await api().post('/api/auth/login').send({ email: newUser.email, password: 'nope1234' });
+      const res = await api()
+        .post('/api/auth/login')
+        .send({ email: newUser.email, password: 'nope1234' });
       expect(res.status).toBe(401);
     });
 

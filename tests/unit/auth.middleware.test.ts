@@ -4,7 +4,7 @@ import { signToken } from '../../src/services/token.service';
 import { AppError } from '../../src/utils/AppError';
 
 const res = {} as Response;
-const reqWith = (headers: Record<string, string>, user?: Request['user']) =>
+const reqWith = (headers: Record<string, string | undefined>, user?: Request['user']) =>
   ({ headers, user }) as unknown as Request;
 
 describe('authenticate', () => {

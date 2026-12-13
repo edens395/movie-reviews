@@ -33,8 +33,12 @@ describe('User model', () => {
   it('enforces unique email and username', async () => {
     await User.init();
     await User.create(data);
-    await expect(User.create({ ...data, username: 'other' })).rejects.toMatchObject({ code: 11000 });
-    await expect(User.create({ ...data, email: 'x@example.com' })).rejects.toMatchObject({ code: 11000 });
+    await expect(User.create({ ...data, username: 'other' })).rejects.toMatchObject({
+      code: 11000,
+    });
+    await expect(User.create({ ...data, email: 'x@example.com' })).rejects.toMatchObject({
+      code: 11000,
+    });
   });
 
   it('requires username, email and password', async () => {
@@ -42,6 +46,6 @@ describe('User model', () => {
   });
 
   it('rejects an unknown role', async () => {
-    await expect(User.create({ ...data, role: 'superuser' })).rejects.toThrow();
+    await expect(User.create({ ...data, role: 'superuser' as never })).rejects.toThrow();
   });
 });

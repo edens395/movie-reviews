@@ -4,44 +4,44 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 1. Project setup: Node.js + Express + TypeScript
 
-- [ ] Initialize npm project with TypeScript (tsconfig, strict mode)
-- [ ] Add Express, dotenv, nodemon/ts-node-dev scripts (dev, build, start)
-- [ ] ESLint + Prettier configuration
-- [ ] .env.example with PORT, MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN
-- [ ] Folder structure: routes / controllers / services / models / middlewares / validators / utils / tests
-- [ ] Split app.ts (Express app) from server.ts (listen) so tests can import the app
+- [x] Initialize npm project with TypeScript (tsconfig, strict mode)
+- [x] Add Express, dotenv, nodemon/ts-node-dev scripts (dev, build, start)
+- [x] ESLint + Prettier configuration
+- [x] .env.example with PORT, MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN
+- [x] Folder structure: routes / controllers / services / models / middlewares / validators / utils / tests
+- [x] Split app.ts (Express app) from server.ts (listen) so tests can import the app
 
 ## 2. MongoDB connection with Mongoose
 
-- [ ] DB connection module with env-based URI
-- [ ] Separate test database (mongodb-memory-server) for tests
-- [ ] Graceful connect/disconnect handling
+- [x] DB connection module with env-based URI
+- [x] Separate test database (mongodb-memory-server) for tests
+- [x] Graceful connect/disconnect handling
 
 ## 3. Error handling and validation infrastructure
 
-- [ ] Custom AppError class with HTTP status codes
-- [ ] Central error-handling middleware (validation, CastError, duplicate key, 404, 500)
-- [ ] Request validation middleware (e.g. Zod or Joi) for body / params / query
-- [ ] Consistent JSON error response format
-- [ ] 404 handler for unknown routes
+- [x] Custom AppError class with HTTP status codes
+- [x] Central error-handling middleware (validation, CastError, duplicate key, 404, 500)
+- [x] Request validation middleware (e.g. Zod or Joi) for body / params / query
+- [x] Consistent JSON error response format
+- [x] 404 handler for unknown routes
 
 ## 4. User model and authentication (JWT)
 
-- [ ] User model: username, email (unique), password hash, role (user/admin), timestamps
-- [ ] Password hashing with bcrypt; never return the hash in responses
-- [ ] POST /api/auth/register with validation
-- [ ] POST /api/auth/login returns JWT
-- [ ] GET /api/auth/me returns the current user
-- [ ] authenticate middleware (verifies Bearer token)
-- [ ] TDD: unit + integration tests for register/login/token errors
+- [x] User model: username, email (unique), password hash, role (user/admin), timestamps
+- [x] Password hashing with bcrypt; never return the hash in responses
+- [x] POST /api/auth/register with validation
+- [x] POST /api/auth/login returns JWT
+- [x] GET /api/auth/me returns the current user
+- [x] authenticate middleware (verifies Bearer token)
+- [x] TDD: unit + integration tests for register/login/token errors
 
 ## 5. Authorization / permissions system
 
-- [ ] authorize(...roles) middleware for role-based access
-- [ ] Ownership check: only the creator (or admin) may edit/delete a resource
-- [ ] Decide and document which endpoints are public vs. require login (see README decisions)
-- [ ] Admin-only user management: list users, change role, delete user
-- [ ] Tests for 401 (no token) / 403 (wrong role or not owner) cases
+- [x] authorize(...roles) middleware for role-based access
+- [x] Ownership check: only the creator (or admin) may edit/delete a resource
+- [x] Decide and document which endpoints are public vs. require login (see README decisions)
+- [x] Admin-only user management: list users, change role, delete user
+- [x] Tests for 401 (no token) / 403 (wrong role or not owner) cases
 
 ## 6. Movie model
 

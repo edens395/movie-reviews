@@ -82,6 +82,24 @@ Health check: `GET http://localhost:3000/api/health`
 | `npm run test:coverage` | Tests with coverage report |
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript checks |
 
+### Authentication
+
+Register or log in to get a JWT, then send it on protected requests:
+
+```
+Authorization: Bearer <token>
+```
+
+| Method | Path | Access |
+|--------|------|--------|
+| POST | `/api/auth/register` | Public. New users always get role `user` |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/auth/me` | Logged in |
+| GET | `/api/users` | Admin |
+| GET | `/api/users/:id` | Admin |
+| PATCH | `/api/users/:id/role` | Admin (not on themselves) |
+| DELETE | `/api/users/:id` | Admin (not on themselves) |
+
 ### Error format
 
 Every error response has the same shape:

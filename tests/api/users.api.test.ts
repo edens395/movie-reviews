@@ -51,7 +51,10 @@ describe('Users API (admin)', () => {
     it('lets an admin promote a user', async () => {
       const admin = await createUserWithToken('admin');
       const { user } = await createUserWithToken();
-      const res = await api().patch(`/api/users/${user.id}/role`).set(admin.auth).send({ role: 'admin' });
+      const res = await api()
+        .patch(`/api/users/${user.id}/role`)
+        .set(admin.auth)
+        .send({ role: 'admin' });
       expect(res.status).toBe(200);
       expect(res.body.user.role).toBe('admin');
     });
@@ -59,7 +62,10 @@ describe('Users API (admin)', () => {
     it('rejects an invalid role', async () => {
       const admin = await createUserWithToken('admin');
       const { user } = await createUserWithToken();
-      const res = await api().patch(`/api/users/${user.id}/role`).set(admin.auth).send({ role: 'god' });
+      const res = await api()
+        .patch(`/api/users/${user.id}/role`)
+        .set(admin.auth)
+        .send({ role: 'god' });
       expect(res.status).toBe(400);
     });
 
