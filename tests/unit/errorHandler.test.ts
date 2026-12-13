@@ -19,8 +19,8 @@ describe('errorHandler', () => {
   });
 
   it('includes details when present', () => {
-    const { body } = run(AppError.badRequest('Validation failed', [{ path: 'x' }]));
-    expect(body.error.details).toEqual([{ path: 'x' }]);
+    const { body } = run(AppError.badRequest('Validation failed', [{ path: 'x', message: 'Bad' }]));
+    expect(body.error.details).toEqual([{ path: 'x', message: 'Bad' }]);
   });
 
   it('maps a Mongoose ValidationError to 400 with field details', () => {

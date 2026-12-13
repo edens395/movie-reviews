@@ -1,9 +1,9 @@
 import { ErrorRequestHandler, RequestHandler } from 'express';
 import mongoose from 'mongoose';
-import { AppError } from '../utils/AppError';
+import { AppError, ErrorDetail } from '../utils/AppError';
 
 export interface ErrorBody {
-  error: { status: number; message: string; details?: unknown };
+  error: { status: number; message: string; details?: ErrorDetail[] };
 }
 
 export const notFoundHandler: RequestHandler = (req, _res, next) => {

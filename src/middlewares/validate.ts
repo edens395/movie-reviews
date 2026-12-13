@@ -1,6 +1,6 @@
 import { RequestHandler } from 'express';
 import { z } from 'zod';
-import { AppError } from '../utils/AppError';
+import { AppError, ErrorDetail } from '../utils/AppError';
 
 type Schemas = {
   body?: z.ZodType;
@@ -16,7 +16,7 @@ type Schemas = {
 export const validate =
   (schemas: Schemas): RequestHandler =>
   (req, res, next) => {
-    const issues: { location: string; path: string; message: string }[] = [];
+    const issues: ErrorDetail[] = [];
 
     for (const location of ['body', 'params', 'query'] as const) {
       const schema = schemas[location];
