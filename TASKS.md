@@ -26,7 +26,6 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 4. User model and authentication (JWT)
 
-<<<<<<< HEAD
 - [x] User model: username, email (unique), password hash, role (user/admin), timestamps
 - [x] Password hashing with bcrypt; never return the hash in responses
 - [x] POST /auth/register with validation
@@ -34,15 +33,6 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 - [x] GET /auth/me returns the current user
 - [x] authenticate middleware (verifies Bearer token)
 - [x] TDD: unit + integration tests for register/login/token errors
-=======
-- [ ] User model: username, email (unique), password hash, role (user/admin), timestamps
-- [ ] Password hashing with bcrypt; never return the hash in responses
-- [ ] POST /auth/register with validation
-- [ ] POST /auth/login returns JWT
-- [ ] GET /auth/me returns the current user
-- [ ] authenticate middleware (verifies Bearer token)
-- [ ] TDD: unit + integration tests for register/login/token errors
->>>>>>> feature/project-setup
 
 ## 5. Authorization / permissions system
 
