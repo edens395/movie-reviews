@@ -28,9 +28,9 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 - [ ] User model: username, email (unique), password hash, role (user/admin), timestamps
 - [ ] Password hashing with bcrypt; never return the hash in responses
-- [ ] POST /api/auth/register with validation
-- [ ] POST /api/auth/login returns JWT
-- [ ] GET /api/auth/me returns the current user
+- [ ] POST /auth/register with validation
+- [ ] POST /auth/login returns JWT
+- [ ] GET /auth/me returns the current user
 - [ ] authenticate middleware (verifies Bearer token)
 - [ ] TDD: unit + integration tests for register/login/token errors
 
@@ -52,11 +52,11 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 7. Movies CRUD API
 
-- [ ] POST /api/movies (authenticated)
-- [ ] GET /api/movies (list, with pagination)
-- [ ] GET /api/movies/:id (details incl. review count and average rating)
-- [ ] PUT/PATCH /api/movies/:id (owner or admin)
-- [ ] DELETE /api/movies/:id (owner or admin) and decide what happens to its reviews (cascade delete)
+- [ ] POST /movies (authenticated)
+- [ ] GET /movies (list, with pagination)
+- [ ] GET /movies/:id (details incl. review count and average rating)
+- [ ] PUT/PATCH /movies/:id (owner or admin)
+- [ ] DELETE /movies/:id (owner or admin) and decide what happens to its reviews (cascade delete)
 - [ ] Validation of body and ObjectId params
 - [ ] Controller / service separation
 - [ ] Integration + API tests (TDD)
@@ -77,11 +77,11 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 10. Reviews CRUD API
 
-- [ ] POST /api/movies/:movieId/reviews (authenticated)
-- [ ] GET /api/movies/:movieId/reviews (public, paginated)
-- [ ] GET /api/reviews/:id
-- [ ] PUT/PATCH /api/reviews/:id (author only)
-- [ ] DELETE /api/reviews/:id (author or admin)
+- [ ] POST /movies/:movieId/reviews (authenticated)
+- [ ] GET /movies/:movieId/reviews (public, paginated)
+- [ ] GET /reviews/:id
+- [ ] PUT/PATCH /reviews/:id (author only)
+- [ ] DELETE /reviews/:id (author or admin)
 - [ ] Return 404 when the movie does not exist
 - [ ] Integration + API tests (TDD)
 
