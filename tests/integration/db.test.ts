@@ -2,7 +2,8 @@ import mongoose from 'mongoose';
 import { startTestDB, stopTestDB, clearTestDB } from '../helpers/db';
 
 describe('Database connection', () => {
-  beforeAll(startTestDB);
+  // first run may download the MongoDB binary, so allow extra time
+  beforeAll(startTestDB, 120_000);
   afterAll(stopTestDB);
 
   it('connects to MongoDB', () => {
