@@ -8,7 +8,7 @@ describe('Auth API', () => {
 
   const newUser = { username: 'eden', email: 'eden@example.com', password: 'Password123' };
 
-  describe('POST /api/auth/register', () => {
+  describe('POST /auth/register', () => {
     it('creates a user with role "user" and returns a token', async () => {
       const res = await api().post('/auth/register').send(newUser);
       expect(res.status).toBe(201);
@@ -47,7 +47,7 @@ describe('Auth API', () => {
     });
   });
 
-  describe('POST /api/auth/login', () => {
+  describe('POST /auth/login', () => {
     beforeEach(async () => {
       await api().post('/auth/register').send(newUser);
     });
@@ -83,7 +83,7 @@ describe('Auth API', () => {
     });
   });
 
-  describe('GET /api/auth/me', () => {
+  describe('GET /auth/me', () => {
     it('returns the current user', async () => {
       const { user, auth } = await createUserWithToken();
       const res = await api().get('/auth/me').set(auth);
