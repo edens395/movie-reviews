@@ -45,29 +45,30 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 6. Movie model
 
-- [ ] Fields: title, releaseYear, genres[], director, actors[], description
-- [ ] createdBy (ref User) saved with the movie
-- [ ] Derived fields: averageRating, reviewCount (kept updated or computed by aggregation)
-- [ ] Schema validation (required fields, year range, etc.) and indexes for search
-- [ ] Unit tests for model validation
+- [x] Fields: title, releaseYear, genres[], director, actors[], description
+- [x] createdBy (ref User) saved with the movie
+- [x] Derived fields: averageRating, reviewCount (kept updated or computed by aggregation)
+- [x] Schema validation (required fields, year range, etc.) and indexes for search
+- [x] Unit tests for model validation
 
 ## 7. Movies CRUD API
 
-- [ ] POST /api/movies (authenticated)
-- [ ] GET /api/movies (list, with pagination)
-- [ ] GET /api/movies/:id (details incl. review count and average rating)
-- [ ] PUT/PATCH /api/movies/:id (owner or admin)
-- [ ] DELETE /api/movies/:id (owner or admin) and decide what happens to its reviews (cascade delete)
-- [ ] Validation of body and ObjectId params
-- [ ] Controller / service separation
-- [ ] Integration + API tests (TDD)
+- [x] POST /api/movies (authenticated)
+- [x] GET /api/movies (list, with pagination)
+- [x] GET /api/movies/:id (details incl. review count and average rating)
+- [x] PATCH /api/movies/:id (owner or admin)
+- [x] DELETE /api/movies/:id (owner or admin)
+- [ ] Cascade delete the movie's reviews (with Reviews, #10)
+- [x] Validation of body and ObjectId params
+- [x] Controller / service separation
+- [x] Integration + API tests (TDD)
 
 ## 8. Movie search and filtering
 
-- [ ] Search by title (partial, case-insensitive)
-- [ ] Filter by genre, director, actor, release year (range)
-- [ ] Sort (e.g. by rating, year, title) and pagination
-- [ ] Tests for search and filter combinations
+- [x] Search by title (partial, case-insensitive)
+- [x] Filter by genre, director, actor, release year (range)
+- [x] Sort (e.g. by rating, year, title) and pagination
+- [x] Tests for search and filter combinations
 
 ## 9. Review model
 

@@ -24,12 +24,16 @@ describe('Movie model', () => {
   it('rejects a duplicate title + releaseYear', async () => {
     await Movie.init();
     await Movie.create({ ...movieInput(), createdBy });
-    await expect(Movie.create({ ...movieInput(), createdBy })).rejects.toMatchObject({ code: 11000 });
+    await expect(Movie.create({ ...movieInput(), createdBy })).rejects.toMatchObject({
+      code: 11000,
+    });
   });
 
   it('allows the same title in a different year', async () => {
     await Movie.create({ ...movieInput(), createdBy });
-    await expect(Movie.create({ ...movieInput({ releaseYear: 2020 }), createdBy })).resolves.toBeDefined();
+    await expect(
+      Movie.create({ ...movieInput({ releaseYear: 2020 }), createdBy }),
+    ).resolves.toBeDefined();
   });
 
   it('serializes with id and without _id / __v', async () => {

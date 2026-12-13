@@ -22,7 +22,12 @@ describe('movie validators', () => {
   });
 
   it('does not allow the client to set createdBy or rating fields', () => {
-    const r = createMovieBody.parse({ ...movieInput(), createdBy: 'x', averageRating: 10, reviewCount: 99 });
+    const r = createMovieBody.parse({
+      ...movieInput(),
+      createdBy: 'x',
+      averageRating: 10,
+      reviewCount: 99,
+    });
     expect(r).not.toHaveProperty('createdBy');
     expect(r).not.toHaveProperty('averageRating');
     expect(r).not.toHaveProperty('reviewCount');

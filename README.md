@@ -100,6 +100,19 @@ Authorization: Bearer <token>
 | PATCH | `/api/users/:id/role` | Admin (not on themselves) |
 | DELETE | `/api/users/:id` | Admin (not on themselves) |
 
+### Movies
+
+| Method | Path | Access |
+|--------|------|--------|
+| GET | `/api/movies` | Public. Query: `search` (title), `genre`, `director`, `actor`, `yearFrom`, `yearTo`, `sort`, `page`, `limit` |
+| GET | `/api/movies/:id` | Public. Includes `averageRating` and `reviewCount` |
+| POST | `/api/movies` | Logged in. The creator is saved as `createdBy` |
+| PATCH | `/api/movies/:id` | Creator or admin |
+| DELETE | `/api/movies/:id` | Creator or admin |
+
+`sort` is one of `title`, `releaseYear`, `averageRating`, `reviewCount`, `createdAt`, with a `-` prefix for descending (default `-createdAt`).
+A movie is unique by title + release year.
+
 ### Error format
 
 Every error response has the same shape:

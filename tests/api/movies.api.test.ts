@@ -20,7 +20,7 @@ describe('Movies API', () => {
         averageRating: 0,
         reviewCount: 0,
       });
-      expect(res.body.movie.createdBy).toBe(user.id);
+      expect(res.body.movie.createdBy).toEqual({ id: user.id, username: user.username });
     });
 
     it('returns 401 without a token', async () => {
@@ -106,7 +106,10 @@ describe('Movies API', () => {
 
     it('returns 404 for a missing movie', async () => {
       const { auth } = await createUserWithToken();
-      const res = await api().patch(`/api/movies/${new Types.ObjectId()}`).set(auth).send({ title: 'X' });
+      const res = await api()
+        .patch(`/api/movies/${new Types.ObjectId()}`)
+        .set(auth)
+        .send({ title: 'X' });
       expect(res.status).toBe(404);
     });
   });
@@ -164,7 +167,8 @@ describe('Movies API', () => {
       ]);
     });
 
-    const titles = (res: { body: { data: { title: string }[] } }) => res.body.data.map((m) => m.title);
+    const titles = (res: { body: { data: { title: string }[] } }) =>
+      res.body.data.map((m) => m.title);
 
     it('is public and paginated', async () => {
       const res = await api().get('/api/movies?limit=2');
