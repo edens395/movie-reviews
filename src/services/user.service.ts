@@ -11,16 +11,16 @@ export async function getAllUsers(): Promise<UserDocument[]> {
   return User.find().sort({ createdAt: 1 });
 }
 
-export async function setUserAdmin(actorId: string, id: string, isAdmin: boolean) {
-  if (actorId === id) throw AppError.badRequest('You cannot change your own admin status');
+export async function setUserAdmin(currentUserId: string, id: string, isAdmin: boolean) {
+  if (currentUserId === id) throw AppError.badRequest('You cannot change your own admin status');
   const user = await getUserById(id);
   user.isAdmin = isAdmin;
   await user.save();
   return user;
 }
 
-export async function deleteUser(actorId: string, id: string): Promise<void> {
-  if (actorId === id) throw AppError.badRequest('You cannot delete your own account here');
+export async function deleteUser(currentUserId: string, id: string): Promise<void> {
+  if (currentUserId === id) throw AppError.badRequest('You cannot delete your own account here');
   const user = await getUserById(id);
   await user.deleteOne();
 }
