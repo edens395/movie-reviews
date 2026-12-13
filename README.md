@@ -3,7 +3,8 @@
 A REST API for a movie database with user reviews and ratings.
 Built for **Assignment 1 — Movie Reviews system** (pair assignment).
 
-> Status: project infrastructure is in place (Express + TypeScript, MongoDB, error handling, validation, tests). See [TASKS.md](TASKS.md) and the GitHub Issues for the work plan.
+> Status: project infrastructure is in place (Express + TypeScript, MongoDB, error handling, validation, tests).
+> Scope: only what the assignment requires. See [TASKS.md](TASKS.md) and the GitHub Issues for the work plan.
 
 ## Features (from the assignment)
 
@@ -71,8 +72,6 @@ cp .env.example .env   # then edit MONGO_URI / JWT_SECRET
 npm run dev            # start with auto-reload
 ```
 
-Health check: `GET http://localhost:3000/api/health`
-
 | Script | What it does |
 |--------|--------------|
 | `npm run dev` | Run the server with auto-reload |
@@ -80,7 +79,7 @@ Health check: `GET http://localhost:3000/api/health`
 | `npm test` | Run all tests |
 | `npm run test:unit` / `test:integration` / `test:api` | Run one kind of test |
 | `npm run test:coverage` | Tests with coverage report |
-| `npm run lint` / `npm run typecheck` | ESLint / TypeScript checks |
+| `npm run typecheck` | TypeScript check |
 
 ### Error format
 

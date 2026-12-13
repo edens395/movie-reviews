@@ -91,7 +91,6 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 - [ ] Compute average rating and number of reviews per movie (aggregation or stored + updated on review create/update/delete)
 - [ ] Show review count in movie details (explicit requirement)
 - [ ] Show average rating in movie details and list
-- [ ] Optional: GET /api/movies/top-rated
 - [ ] Unit tests for the rating calculation + integration tests that it updates correctly
 
 ## 12. Swagger / OpenAPI documentation
@@ -108,13 +107,8 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 - [ ] Separate unit / integration / api test folders and npm scripts
 - [ ] Write tests before implementation for each feature (TDD)
 - [ ] Coverage report (npm run test:coverage)
-- [ ] Optional: GitHub Actions CI running lint + tests on every push/PR
 
-## 14. Seed data
-
-- [ ] Seed script with sample users (incl. admin), movies and reviews for the demo
-
-## 15. Submission
+## 14. Submission
 
 - [ ] README: setup, env vars, run, test, API overview, design decisions
 - [ ] Make the GitHub repository PUBLIC
