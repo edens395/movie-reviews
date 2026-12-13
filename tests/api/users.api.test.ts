@@ -14,9 +14,8 @@ describe('Users API (admin)', () => {
       await createUserWithToken();
       const res = await api().get('/api/users').set(admin.auth);
       expect(res.status).toBe(200);
-      expect(res.body.data).toHaveLength(2);
-      expect(res.body.data[0]).not.toHaveProperty('password');
-      expect(res.body.pagination).toMatchObject({ page: 1, total: 2 });
+      expect(res.body.users).toHaveLength(2);
+      expect(res.body.users[0]).not.toHaveProperty('password');
     });
 
     it('returns 403 for a regular user', async () => {

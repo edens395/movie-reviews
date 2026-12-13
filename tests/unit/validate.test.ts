@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { z } from 'zod';
 import { validate } from '../../src/middlewares/validate';
 import { AppError } from '../../src/utils/AppError';
-import { idParams, paginationQuery } from '../../src/validators/common';
+import { idParams } from '../../src/validators/common';
 
 function call(schemas: Parameters<typeof validate>[0], req: Partial<Request>) {
   const next = jest.fn();
@@ -41,14 +41,15 @@ describe('validate middleware', () => {
     expect(next.mock.calls[0][0]).toBeInstanceOf(AppError);
   });
 
+  it('coerces query values and stores them on res.locals.query', () => {
+    const query = z.object({ page: z.coerce.number().int() });
+    const { res, next } = call({ query }, { query: { page: '2' } as never });
+    expect(next).toHaveBeenCalledWith();
+    expect(res.locals.query).toEqual({ page: 2 });
+  });
+
   it('accepts a valid ObjectId param', () => {
     const { next } = call({ params: idParams }, { params: { id: '507f1f77bcf86cd799439011' } });
     expect(next).toHaveBeenCalledWith();
-  });
-
-  it('coerces query values and stores them on res.locals.query', () => {
-    const { res, next } = call({ query: paginationQuery }, { query: { page: '2' } as never });
-    expect(next).toHaveBeenCalledWith();
-    expect(res.locals.query).toEqual({ page: 2, limit: 20 });
   });
 });

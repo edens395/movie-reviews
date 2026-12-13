@@ -2,8 +2,7 @@ import { RequestHandler } from 'express';
 import * as userService from '../services/user.service';
 
 export const list: RequestHandler = async (_req, res) => {
-  const { page, limit } = res.locals.query;
-  res.json(await userService.listUsers(page, limit));
+  res.json({ users: await userService.listUsers() });
 };
 
 export const getOne: RequestHandler = async (req, res) => {

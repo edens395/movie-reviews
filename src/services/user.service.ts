@@ -7,15 +7,8 @@ export async function getUserById(id: string): Promise<UserDocument> {
   return user;
 }
 
-export async function listUsers(page: number, limit: number) {
-  const [data, total] = await Promise.all([
-    User.find()
-      .sort({ createdAt: 1 })
-      .skip((page - 1) * limit)
-      .limit(limit),
-    User.countDocuments(),
-  ]);
-  return { data, pagination: { page, limit, total, pages: Math.ceil(total / limit) } };
+export async function listUsers(): Promise<UserDocument[]> {
+  return User.find().sort({ createdAt: 1 });
 }
 
 export async function updateUserRole(actorId: string, id: string, role: Role) {

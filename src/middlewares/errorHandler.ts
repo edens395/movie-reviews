@@ -29,7 +29,6 @@ function toAppError(err: unknown): AppError {
   return new AppError(500, 'Internal server error');
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   const appError = toAppError(err);
   if (appError.statusCode >= 500 && process.env.NODE_ENV !== 'test') {
