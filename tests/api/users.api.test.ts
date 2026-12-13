@@ -8,7 +8,7 @@ describe('Users API (admin)', () => {
   afterEach(clearTestDB);
   afterAll(stopTestDB);
 
-  describe('GET /api/users', () => {
+  describe('GET /users', () => {
     it('lets an admin list users without passwords', async () => {
       const admin = await createUserWithToken('admin');
       await createUserWithToken();
@@ -28,7 +28,7 @@ describe('Users API (admin)', () => {
     });
   });
 
-  describe('GET /api/users/:id', () => {
+  describe('GET /users/:id', () => {
     it('returns a user to an admin', async () => {
       const admin = await createUserWithToken('admin');
       const { user } = await createUserWithToken();
@@ -46,7 +46,7 @@ describe('Users API (admin)', () => {
     });
   });
 
-  describe('PATCH /api/users/:id/role', () => {
+  describe('PATCH /users/:id/role', () => {
     it('lets an admin promote a user', async () => {
       const admin = await createUserWithToken('admin');
       const { user } = await createUserWithToken();
@@ -84,7 +84,7 @@ describe('Users API (admin)', () => {
     });
   });
 
-  describe('DELETE /api/users/:id', () => {
+  describe('DELETE /users/:id', () => {
     it('lets an admin delete a user', async () => {
       const admin = await createUserWithToken('admin');
       const { user } = await createUserWithToken();
