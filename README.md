@@ -68,7 +68,7 @@ Tests use an in-memory MongoDB (`mongodb-memory-server`), so they don't need a r
 
 ```bash
 npm install
-cp .env.example .env   # then edit MONGO_URI / JWT_SECRET
+cp .env.example .env   # then set JWT_SECRET (required) and MONGO_URI
 npm run dev            # start with auto-reload
 ```
 
