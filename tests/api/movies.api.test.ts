@@ -12,7 +12,7 @@ describe('Movies API', () => {
   describe('POST /api/movies', () => {
     it('creates a movie and stores the creator', async () => {
       const { user, auth } = await createUserWithToken();
-      const res = await api().post('/api/movies').set(auth).send(movieInput());
+      const res = await api().post('/movies').set(auth).send(movieInput());
       expect(res.status).toBe(201);
       expect(res.body.movie).toMatchObject({
         title: 'Inception',
@@ -24,12 +24,12 @@ describe('Movies API', () => {
     });
 
     it('returns 401 without a token', async () => {
-      expect((await api().post('/api/movies').send(movieInput())).status).toBe(401);
+      expect((await api().post('/movies').send(movieInput())).status).toBe(401);
     });
 
     it('returns 400 for invalid data', async () => {
       const { auth } = await createUserWithToken();
-      const res = await api().post('/api/movies').set(auth).send({ title: '' });
+      const res = await api().post('/movies').set(auth).send({ title: '' });
       expect(res.status).toBe(400);
     });
   });
@@ -38,7 +38,7 @@ describe('Movies API', () => {
     it('is public and returns details incl. review count and rating', async () => {
       const { user } = await createUserWithToken();
       const movie = await createMovie(user.id);
-      const res = await api().get(`/api/movies/${movie.id}`);
+      const res = await api().get(`/movies/${movie.id}`);
       expect(res.status).toBe(200);
       expect(res.body.movie).toMatchObject({
         id: movie.id,
@@ -50,8 +50,8 @@ describe('Movies API', () => {
     });
 
     it('returns 404 for a missing movie and 400 for an invalid id', async () => {
-      expect((await api().get(`/api/movies/${new Types.ObjectId()}`)).status).toBe(404);
-      expect((await api().get('/api/movies/nope')).status).toBe(400);
+      expect((await api().get(`/movies/${new Types.ObjectId()}`)).status).toBe(404);
+      expect((await api().get('/movies/nope')).status).toBe(400);
     });
   });
 
@@ -60,7 +60,7 @@ describe('Movies API', () => {
       const { user, auth } = await createUserWithToken();
       const movie = await createMovie(user.id);
       const res = await api()
-        .patch(`/api/movies/${movie.id}`)
+        .patch(`/movies/${movie.id}`)
         .set(auth)
         .send({ description: 'Updated', genres: ['Thriller'] });
       expect(res.status).toBe(200);
@@ -72,7 +72,7 @@ describe('Movies API', () => {
       const owner = await createUserWithToken();
       const admin = await createUserWithToken('admin');
       const movie = await createMovie(owner.user.id);
-      const res = await api().patch(`/api/movies/${movie.id}`).set(admin.auth).send({ title: 'X' });
+      const res = await api().patch(`/movies/${movie.id}`).set(admin.auth).send({ title: 'X' });
       expect(res.status).toBe(200);
     });
 
@@ -80,7 +80,7 @@ describe('Movies API', () => {
       const owner = await createUserWithToken();
       const other = await createUserWithToken();
       const movie = await createMovie(owner.user.id);
-      const res = await api().patch(`/api/movies/${movie.id}`).set(other.auth).send({ title: 'X' });
+      const res = await api().patch(`/movies/${movie.id}`).set(other.auth).send({ title: 'X' });
       expect(res.status).toBe(403);
     });
 
@@ -88,7 +88,7 @@ describe('Movies API', () => {
       const { user, auth } = await createUserWithToken();
       const movie = await createMovie(user.id);
       const res = await api()
-        .patch(`/api/movies/${movie.id}`)
+        .patch(`/movies/${movie.id}`)
         .set(auth)
         .send({ title: 'Ok', createdBy: new Types.ObjectId().toString(), averageRating: 10 });
       expect(res.status).toBe(200);
@@ -100,7 +100,7 @@ describe('Movies API', () => {
     it('returns 404 for a missing movie', async () => {
       const { auth } = await createUserWithToken();
       const res = await api()
-        .patch(`/api/movies/${new Types.ObjectId()}`)
+        .patch(`/movies/${new Types.ObjectId()}`)
         .set(auth)
         .send({ title: 'X' });
       expect(res.status).toBe(404);
@@ -111,7 +111,7 @@ describe('Movies API', () => {
     it('lets the creator delete the movie', async () => {
       const { user, auth } = await createUserWithToken();
       const movie = await createMovie(user.id);
-      expect((await api().delete(`/api/movies/${movie.id}`).set(auth)).status).toBe(204);
+      expect((await api().delete(`/movies/${movie.id}`).set(auth)).status).toBe(204);
       expect(await Movie.findById(movie.id)).toBeNull();
     });
 
@@ -119,15 +119,15 @@ describe('Movies API', () => {
       const owner = await createUserWithToken();
       const admin = await createUserWithToken('admin');
       const movie = await createMovie(owner.user.id);
-      expect((await api().delete(`/api/movies/${movie.id}`).set(admin.auth)).status).toBe(204);
+      expect((await api().delete(`/movies/${movie.id}`).set(admin.auth)).status).toBe(204);
     });
 
     it('returns 403 for another user and 401 without a token', async () => {
       const owner = await createUserWithToken();
       const other = await createUserWithToken();
       const movie = await createMovie(owner.user.id);
-      expect((await api().delete(`/api/movies/${movie.id}`).set(other.auth)).status).toBe(403);
-      expect((await api().delete(`/api/movies/${movie.id}`)).status).toBe(401);
+      expect((await api().delete(`/movies/${movie.id}`).set(other.auth)).status).toBe(403);
+      expect((await api().delete(`/movies/${movie.id}`)).status).toBe(401);
     });
   });
 
@@ -162,44 +162,44 @@ describe('Movies API', () => {
       res.body.data.map((m) => m.title);
 
     it('is public and lists all movies by title', async () => {
-      const res = await api().get('/api/movies');
+      const res = await api().get('/movies');
       expect(res.status).toBe(200);
       expect(titles(res)).toEqual(['Inception', 'Pulp Fiction', 'The Dark Knight']);
     });
 
     it('searches by partial, case-insensitive title', async () => {
-      expect(titles(await api().get('/api/movies?search=dark'))).toEqual(['The Dark Knight']);
+      expect(titles(await api().get('/movies?search=dark'))).toEqual(['The Dark Knight']);
     });
 
     it('treats regex characters in search as plain text', async () => {
-      const res = await api().get('/api/movies?search=.*');
+      const res = await api().get('/movies?search=.*');
       expect(res.status).toBe(200);
       expect(res.body.movies).toHaveLength(0);
     });
 
     it('filters by genre (case-insensitive)', async () => {
-      const res = await api().get('/api/movies?genre=crime');
+      const res = await api().get('/movies?genre=crime');
       expect(titles(res)).toEqual(['Pulp Fiction', 'The Dark Knight']);
     });
 
     it('filters by director and actor', async () => {
-      expect(titles(await api().get('/api/movies?director=tarantino'))).toEqual(['Pulp Fiction']);
-      expect(titles(await api().get('/api/movies?actor=ledger'))).toEqual(['The Dark Knight']);
+      expect(titles(await api().get('/movies?director=tarantino'))).toEqual(['Pulp Fiction']);
+      expect(titles(await api().get('/movies?actor=ledger'))).toEqual(['The Dark Knight']);
     });
 
     it('filters by release year range', async () => {
-      const res = await api().get('/api/movies?yearFrom=2000&yearTo=2009');
+      const res = await api().get('/movies?yearFrom=2000&yearTo=2009');
       expect(titles(res)).toEqual(['The Dark Knight']);
     });
 
     it('combines filters', async () => {
-      const res = await api().get('/api/movies?director=nolan&genre=action&yearFrom=2009');
+      const res = await api().get('/movies?director=nolan&genre=action&yearFrom=2009');
       expect(titles(res)).toEqual(['Inception']);
     });
 
     it('returns 400 for invalid query params', async () => {
-      expect((await api().get('/api/movies?yearFrom=abc')).status).toBe(400);
-      expect((await api().get('/api/movies?yearFrom=2010&yearTo=2000')).status).toBe(400);
+      expect((await api().get('/movies?yearFrom=abc')).status).toBe(400);
+      expect((await api().get('/movies?yearFrom=2010&yearTo=2000')).status).toBe(400);
     });
   });
 });
