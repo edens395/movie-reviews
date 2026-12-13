@@ -16,8 +16,8 @@ describe('AppError', () => {
   });
 
   it('keeps custom message and details', () => {
-    const err = AppError.badRequest('Nope', [{ path: 'title' }]);
+    const err = AppError.badRequest('Nope', [{ path: 'title', message: 'Required' }]);
     expect(err.message).toBe('Nope');
-    expect(err.details).toEqual([{ path: 'title' }]);
+    expect(err.details).toEqual([{ path: 'title', message: 'Required' }]);
   });
 });
