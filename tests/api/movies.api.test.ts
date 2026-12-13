@@ -158,8 +158,8 @@ describe('Movies API', () => {
       ]);
     });
 
-    const titles = (res: { body: { data: { title: string }[] } }) =>
-      res.body.data.map((m) => m.title);
+    const titles = (res: { body: { movies: { title: string }[] } }) =>
+      res.body.movies.map((m) => m.title);
 
     it('is public and lists all movies by title', async () => {
       const res = await api().get('/movies');
