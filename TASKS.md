@@ -26,13 +26,23 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 4. User model and authentication (JWT)
 
+<<<<<<< HEAD
 - [x] User model: username, email (unique), password hash, role (user/admin), timestamps
 - [x] Password hashing with bcrypt; never return the hash in responses
-- [x] POST /api/auth/register with validation
-- [x] POST /api/auth/login returns JWT
-- [x] GET /api/auth/me returns the current user
+- [x] POST /auth/register with validation
+- [x] POST /auth/login returns JWT
+- [x] GET /auth/me returns the current user
 - [x] authenticate middleware (verifies Bearer token)
 - [x] TDD: unit + integration tests for register/login/token errors
+=======
+- [ ] User model: username, email (unique), password hash, role (user/admin), timestamps
+- [ ] Password hashing with bcrypt; never return the hash in responses
+- [ ] POST /auth/register with validation
+- [ ] POST /auth/login returns JWT
+- [ ] GET /auth/me returns the current user
+- [ ] authenticate middleware (verifies Bearer token)
+- [ ] TDD: unit + integration tests for register/login/token errors
+>>>>>>> feature/project-setup
 
 ## 5. Authorization / permissions system
 
@@ -52,15 +62,26 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 7. Movies CRUD API
 
-- [x] POST /api/movies (authenticated)
-- [x] GET /api/movies (list)
-- [x] GET /api/movies/:id (details incl. review count and average rating)
-- [x] PATCH /api/movies/:id (owner or admin)
-- [x] DELETE /api/movies/:id (owner or admin)
+<<<<<<< HEAD
+- [x] POST /movies (authenticated)
+- [x] GET /movies (list)
+- [x] GET /movies/:id (details incl. review count and average rating)
+- [x] PATCH /movies/:id (owner or admin)
+- [x] DELETE /movies/:id (owner or admin)
 - [ ] Cascade delete the movie's reviews (with Reviews, #10)
 - [x] Validation of body and ObjectId params
 - [x] Controller / service separation
 - [x] Integration + API tests (TDD)
+=======
+- [ ] POST /movies (authenticated)
+- [ ] GET /movies (list, with pagination)
+- [ ] GET /movies/:id (details incl. review count and average rating)
+- [ ] PUT/PATCH /movies/:id (owner or admin)
+- [ ] DELETE /movies/:id (owner or admin) and decide what happens to its reviews (cascade delete)
+- [ ] Validation of body and ObjectId params
+- [ ] Controller / service separation
+- [ ] Integration + API tests (TDD)
+>>>>>>> feature/auth
 
 ## 8. Movie search and filtering
 
@@ -77,11 +98,19 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 ## 10. Reviews CRUD API
 
-- [ ] POST /api/movies/:movieId/reviews (authenticated)
-- [ ] GET /api/movies/:movieId/reviews (public)
-- [ ] GET /api/reviews/:id
-- [ ] PUT/PATCH /api/reviews/:id (author only)
-- [ ] DELETE /api/reviews/:id (author or admin)
+<<<<<<< HEAD
+- [ ] POST /movies/:movieId/reviews (authenticated)
+- [ ] GET /movies/:movieId/reviews (public)
+- [ ] GET /reviews/:id
+- [ ] PUT/PATCH /reviews/:id (author only)
+- [ ] DELETE /reviews/:id (author or admin)
+=======
+- [ ] POST /movies/:movieId/reviews (authenticated)
+- [ ] GET /movies/:movieId/reviews (public, paginated)
+- [ ] GET /reviews/:id
+- [ ] PUT/PATCH /reviews/:id (author only)
+- [ ] DELETE /reviews/:id (author or admin)
+>>>>>>> feature/auth
 - [ ] Return 404 when the movie does not exist
 - [ ] Integration + API tests (TDD)
 
