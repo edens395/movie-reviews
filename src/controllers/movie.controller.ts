@@ -2,7 +2,7 @@ import { RequestHandler } from 'express';
 import * as movieService from '../services/movie.service';
 
 export const list: RequestHandler = async (_req, res) => {
-  res.json(await movieService.listMovies(res.locals.query));
+  res.json({ movies: await movieService.listMovies(res.locals.query) });
 };
 
 export const getOne: RequestHandler = async (req, res) => {

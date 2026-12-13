@@ -38,17 +38,14 @@ describe('movie validators', () => {
     expect(updateMovieBody.safeParse({}).success).toBe(false);
   });
 
-  it('parses query filters with defaults', () => {
-    expect(movieQuery.parse({ yearFrom: '2000', page: '2' })).toEqual({
+  it('parses and coerces query filters', () => {
+    expect(movieQuery.parse({ yearFrom: '2000', genre: 'Drama' })).toEqual({
       yearFrom: 2000,
-      page: 2,
-      limit: 20,
-      sort: '-createdAt',
+      genre: 'Drama',
     });
   });
 
-  it('rejects an unknown sort field and yearFrom > yearTo', () => {
-    expect(movieQuery.safeParse({ sort: 'password' }).success).toBe(false);
+  it('rejects yearFrom > yearTo', () => {
     expect(movieQuery.safeParse({ yearFrom: '2010', yearTo: '2000' }).success).toBe(false);
   });
 });

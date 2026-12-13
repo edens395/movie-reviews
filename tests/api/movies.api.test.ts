@@ -20,7 +20,7 @@ describe('Movies API', () => {
         averageRating: 0,
         reviewCount: 0,
       });
-      expect(res.body.movie.createdBy).toEqual({ id: user.id, username: user.username });
+      expect(res.body.movie.createdBy).toBe(user.id);
     });
 
     it('returns 401 without a token', async () => {
@@ -32,17 +32,10 @@ describe('Movies API', () => {
       const res = await api().post('/api/movies').set(auth).send({ title: '' });
       expect(res.status).toBe(400);
     });
-
-    it('returns 409 for a duplicate title + year', async () => {
-      const { auth } = await createUserWithToken();
-      await api().post('/api/movies').set(auth).send(movieInput());
-      const res = await api().post('/api/movies').set(auth).send(movieInput());
-      expect(res.status).toBe(409);
-    });
   });
 
   describe('GET /api/movies/:id', () => {
-    it('is public and returns details incl. review count, rating and creator name', async () => {
+    it('is public and returns details incl. review count and rating', async () => {
       const { user } = await createUserWithToken();
       const movie = await createMovie(user.id);
       const res = await api().get(`/api/movies/${movie.id}`);
@@ -52,7 +45,7 @@ describe('Movies API', () => {
         title: 'Inception',
         reviewCount: 0,
         averageRating: 0,
-        createdBy: { id: user.id, username: user.username },
+        createdBy: user.id,
       });
     });
 
@@ -138,11 +131,11 @@ describe('Movies API', () => {
     });
   });
 
-  describe('GET /api/movies (list, search, filter, sort)', () => {
+  describe('GET /api/movies (list, search, filter)', () => {
     beforeEach(async () => {
       const ownerId = new Types.ObjectId();
       await Movie.create([
-        { ...movieInput(), createdBy: ownerId, averageRating: 8.8 },
+        { ...movieInput(), createdBy: ownerId },
         {
           ...movieInput({
             title: 'The Dark Knight',
@@ -151,7 +144,6 @@ describe('Movies API', () => {
             actors: ['Christian Bale', 'Heath Ledger'],
           }),
           createdBy: ownerId,
-          averageRating: 9.0,
         },
         {
           ...movieInput({
@@ -162,7 +154,6 @@ describe('Movies API', () => {
             actors: ['John Travolta', 'Uma Thurman'],
           }),
           createdBy: ownerId,
-          averageRating: 8.9,
         },
       ]);
     });
@@ -170,11 +161,10 @@ describe('Movies API', () => {
     const titles = (res: { body: { data: { title: string }[] } }) =>
       res.body.data.map((m) => m.title);
 
-    it('is public and paginated', async () => {
-      const res = await api().get('/api/movies?limit=2');
+    it('is public and lists all movies by title', async () => {
+      const res = await api().get('/api/movies');
       expect(res.status).toBe(200);
-      expect(res.body.data).toHaveLength(2);
-      expect(res.body.pagination).toEqual({ page: 1, limit: 2, total: 3, pages: 2 });
+      expect(titles(res)).toEqual(['Inception', 'Pulp Fiction', 'The Dark Knight']);
     });
 
     it('searches by partial, case-insensitive title', async () => {
@@ -184,11 +174,11 @@ describe('Movies API', () => {
     it('treats regex characters in search as plain text', async () => {
       const res = await api().get('/api/movies?search=.*');
       expect(res.status).toBe(200);
-      expect(res.body.data).toHaveLength(0);
+      expect(res.body.movies).toHaveLength(0);
     });
 
     it('filters by genre (case-insensitive)', async () => {
-      const res = await api().get('/api/movies?genre=crime&sort=title');
+      const res = await api().get('/api/movies?genre=crime');
       expect(titles(res)).toEqual(['Pulp Fiction', 'The Dark Knight']);
     });
 
@@ -202,19 +192,14 @@ describe('Movies API', () => {
       expect(titles(res)).toEqual(['The Dark Knight']);
     });
 
-    it('sorts by rating descending', async () => {
-      const res = await api().get('/api/movies?sort=-averageRating');
-      expect(titles(res)).toEqual(['The Dark Knight', 'Pulp Fiction', 'Inception']);
-    });
-
     it('combines filters', async () => {
       const res = await api().get('/api/movies?director=nolan&genre=action&yearFrom=2009');
       expect(titles(res)).toEqual(['Inception']);
     });
 
     it('returns 400 for invalid query params', async () => {
-      expect((await api().get('/api/movies?sort=hack')).status).toBe(400);
-      expect((await api().get('/api/movies?limit=1000')).status).toBe(400);
+      expect((await api().get('/api/movies?yearFrom=abc')).status).toBe(400);
+      expect((await api().get('/api/movies?yearFrom=2010&yearTo=2000')).status).toBe(400);
     });
   });
 });

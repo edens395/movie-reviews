@@ -64,9 +64,4 @@ const movieSchema = new Schema<IMovie>(
   },
 );
 
-movieSchema.index({ title: 1, releaseYear: 1 }, { unique: true });
-movieSchema.index({ genres: 1 });
-movieSchema.index({ releaseYear: 1 });
-movieSchema.index({ averageRating: -1 });
-
 export const Movie = model<IMovie>('Movie', movieSchema);

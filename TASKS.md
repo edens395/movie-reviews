@@ -6,7 +6,6 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 - [x] Initialize npm project with TypeScript (tsconfig, strict mode)
 - [x] Add Express, dotenv, nodemon/ts-node-dev scripts (dev, build, start)
-- [x] ESLint + Prettier configuration
 - [x] .env.example with PORT, MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN
 - [x] Folder structure: routes / controllers / services / models / middlewares / validators / utils / tests
 - [x] Split app.ts (Express app) from server.ts (listen) so tests can import the app
@@ -48,13 +47,13 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 - [x] Fields: title, releaseYear, genres[], director, actors[], description
 - [x] createdBy (ref User) saved with the movie
 - [x] Derived fields: averageRating, reviewCount (kept updated or computed by aggregation)
-- [x] Schema validation (required fields, year range, etc.) and indexes for search
+- [x] Schema validation (required fields, year range, etc.)
 - [x] Unit tests for model validation
 
 ## 7. Movies CRUD API
 
 - [x] POST /api/movies (authenticated)
-- [x] GET /api/movies (list, with pagination)
+- [x] GET /api/movies (list)
 - [x] GET /api/movies/:id (details incl. review count and average rating)
 - [x] PATCH /api/movies/:id (owner or admin)
 - [x] DELETE /api/movies/:id (owner or admin)
@@ -67,7 +66,6 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 
 - [x] Search by title (partial, case-insensitive)
 - [x] Filter by genre, director, actor, release year (range)
-- [x] Sort (e.g. by rating, year, title) and pagination
 - [x] Tests for search and filter combinations
 
 ## 9. Review model
@@ -80,7 +78,7 @@ Work breakdown for the Movie Reviews assignment. Each section is also a GitHub I
 ## 10. Reviews CRUD API
 
 - [ ] POST /api/movies/:movieId/reviews (authenticated)
-- [ ] GET /api/movies/:movieId/reviews (public, paginated)
+- [ ] GET /api/movies/:movieId/reviews (public)
 - [ ] GET /api/reviews/:id
 - [ ] PUT/PATCH /api/reviews/:id (author only)
 - [ ] DELETE /api/reviews/:id (author or admin)

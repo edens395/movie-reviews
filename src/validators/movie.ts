@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { MIN_YEAR, maxYear } from '../models/Movie';
-import { paginationQuery } from './common';
 
 const name = z.string().trim().min(1).max(100);
 
@@ -25,30 +24,16 @@ export const updateMovieBody = z
   .partial()
   .refine((b) => Object.keys(b).length > 0, { message: 'Provide at least one field to update' });
 
-export const MOVIE_SORTS = [
-  'title',
-  '-title',
-  'releaseYear',
-  '-releaseYear',
-  'averageRating',
-  '-averageRating',
-  'reviewCount',
-  '-reviewCount',
-  'createdAt',
-  '-createdAt',
-] as const;
-
 const year = z.coerce.number().int().min(MIN_YEAR);
 
-export const movieQuery = paginationQuery
-  .extend({
+export const movieQuery = z
+  .object({
     search: z.string().trim().min(1).max(100).optional(),
     genre: z.string().trim().min(1).max(50).optional(),
     director: z.string().trim().min(1).max(100).optional(),
     actor: z.string().trim().min(1).max(100).optional(),
     yearFrom: year.optional(),
     yearTo: year.optional(),
-    sort: z.enum(MOVIE_SORTS).default('-createdAt'),
   })
   .refine((q) => q.yearFrom === undefined || q.yearTo === undefined || q.yearFrom <= q.yearTo, {
     message: 'yearFrom must be less than or equal to yearTo',
