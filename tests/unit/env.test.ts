@@ -1,21 +1,15 @@
-// Don't read the developer's real .env file in these tests
-jest.mock('dotenv', () => ({ config: jest.fn() }));
+import { readEnv } from '../../src/config/env';
 
-describe('env config', () => {
-  const original = process.env.JWT_SECRET;
-  afterEach(() => {
-    process.env.JWT_SECRET = original;
-    jest.resetModules();
-  });
-
-  it('reads JWT_SECRET from the environment', () => {
-    process.env.JWT_SECRET = 'from-env';
-    const { env } = require('../../src/config/env');
-    expect(env.jwtSecret).toBe('from-env');
+describe('readEnv', () => {
+  it('reads JWT_SECRET from the given variables', () => {
+    expect(readEnv({ JWT_SECRET: 'from-env' }).jwtSecret).toBe('from-env');
   });
 
   it('throws when JWT_SECRET is missing', () => {
-    delete process.env.JWT_SECRET;
-    expect(() => require('../../src/config/env')).toThrow(/JWT_SECRET/);
+    expect(() => readEnv({})).toThrow(/JWT_SECRET/);
+  });
+
+  it('throws when JWT_SECRET is empty', () => {
+    expect(() => readEnv({ JWT_SECRET: '' })).toThrow(/JWT_SECRET/);
   });
 });
