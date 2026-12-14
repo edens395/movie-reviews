@@ -1,3 +1,6 @@
+// Don't read the developer's real .env file in these tests
+jest.mock('dotenv', () => ({ config: jest.fn() }));
+
 describe('env config', () => {
   const original = process.env.JWT_SECRET;
   afterEach(() => {
